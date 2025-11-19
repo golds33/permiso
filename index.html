@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¿Me das permiso?</title>
+    <title>Una Propuesta... 🔥</title>
     <style>
-        /* --- ESTILOS CSS (Diseño) --- */
+        /* --- ESTILOS (Diseño oscuro y atrevido) --- */
         body {
             margin: 0;
             padding: 0;
@@ -13,49 +13,63 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Fondo suave */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden; /* Evita barras de desplazamiento si el botón se va muy lejos */
+            background: linear-gradient(135deg, #000000 0%, #434343 100%); /* Fondo negro elegante */
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            color: #fff;
         }
 
         .container {
             text-align: center;
-            background: white;
-            padding: 40px;
+            background: rgba(20, 20, 20, 0.9); /* Casi negro */
+            padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            max-width: 400px;
+            border: 1px solid #d32f2f; /* Borde rojo oscuro */
+            box-shadow: 0 0 40px rgba(211, 47, 47, 0.4);
+            max-width: 450px;
             width: 90%;
             position: relative;
             z-index: 10;
         }
 
         h1 {
-            color: #333;
-            font-size: 2rem;
-            margin-bottom: 20px;
+            color: #ff5252;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 82, 82, 0.6);
         }
 
         p {
-            color: #666;
-            font-size: 1.1rem;
-            margin-bottom: 30px;
+            color: #e0e0e0;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
         }
 
-        /* Imagen bonita (puedes cambiar la URL) */
-        .gif-container img {
+        /* GIF de la pregunta */
+        .media-container img {
             width: 100%;
-            max-width: 200px;
-            border-radius: 15px;
+            max-width: 300px;
+            border-radius: 10px;
             margin-bottom: 20px;
+            border: 2px solid #ff5252;
+        }
+
+        /* Video Final */
+        .media-container video {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 10px;
+            border: 2px solid #4caf50; /* Borde verde éxito */
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
         }
 
         .btn-group {
             display: flex;
             justify-content: center;
             gap: 20px;
-            position: relative; /* Necesario para el contexto */
+            position: relative;
             min-height: 60px;
+            margin-top: 20px;
         }
 
         button {
@@ -64,120 +78,100 @@
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.2s;
             font-weight: bold;
+            transition: transform 0.2s;
         }
 
-        button:active {
-            transform: scale(0.95);
-        }
-
-        /* Botón SÍ */
         #yesBtn {
-            background-color: #4CAF50;
+            background-color: #d32f2f; /* Rojo intenso */
             color: white;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            box-shadow: 0 0 15px rgba(211, 47, 47, 0.6);
         }
+        #yesBtn:hover { transform: scale(1.05); }
 
-        #yesBtn:hover {
-            background-color: #45a049;
-        }
-
-        /* Botón NO (El escurridizo) */
         #noBtn {
-            background-color: #f44336;
+            background-color: #546e7a;
             color: white;
-            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
-            position: absolute; /* Inicialmente en flujo, luego JS lo hace absoluto */
+            position: absolute;
         }
 
-        /* Mensaje oculto de éxito */
         #successMessage {
             display: none;
-            text-align: center;
         }
-        
-        #successMessage h2 {
-            color: #4CAF50;
-            font-size: 2.5rem;
-        }
+        #successMessage h2 { color: #4caf50; margin-bottom: 15px; }
 
     </style>
 </head>
 <body>
 
+    <audio id="bgMusic" loop>
+        <source src="faraon.mp3" type="audio/mpeg">
+    </audio>
+
     <div class="container" id="mainContainer">
-        <div class="gif-container">
-            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzZ6cHg0aXZoanh0Y3gxcDV5a3Q3aGt6Y3B4cnh3eXg5a3Q3aGt6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c76IJLufpNwSULPk77/giphy.gif" alt="Please">
+        <div class="media-container">
+            <img src="intension.gif" alt="Propuesta">
         </div>
 
-        <h1>Oye Papá... una pregunta 👀</h1>
-        <p>¿Me das permiso para salir con mis amig@s?</p>
+        <h1>Propuesta Indecente...</h1>
+        <p>Esta noche quiero que perdamos la cabeza. <br>¿Te atreves? 😉</p>
 
         <div class="btn-group">
-            <button id="yesBtn">¡Sí, claro!</button>
-            <button id="noBtn">No</button>
+            <button id="yesBtn">¡SÍ, me atrevo!</button>
+            <button id="noBtn">Me da miedo...</button>
         </div>
     </div>
 
     <div class="container" id="successMessage">
-        <div class="gif-container">
-            <img src="https://media.giphy.com/media/TdfyKrN7HGTIY/giphy.gif" alt="Happy">
+        <h2>¡Prepárate! 🔥</h2>
+        <div class="media-container">
+            <video id="finalVideo" controls playsinline loop>
+                <source src="2H5G.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
         </div>
-        <h2>¡Sabía que dirías que sí! ❤️</h2>
-        <p>Eres él mejor Papá del mundo.</p>
+        <p style="margin-top:15px;">Nos vemos más tarde...</p>
     </div>
 
     <script>
-        /* --- LÓGICA JAVASCRIPT --- */
         const noBtn = document.getElementById('noBtn');
         const yesBtn = document.getElementById('yesBtn');
         const mainContainer = document.getElementById('mainContainer');
         const successMessage = document.getElementById('successMessage');
+        
+        // Archivos Multimedia
+        const bgMusic = document.getElementById('bgMusic');
+        const finalVideo = document.getElementById('finalVideo');
 
-        // Función para mover el botón "No"
+        // --- 1. QUE EL BOTÓN NO SE ESCAPE ---
         function moverBoton() {
-            // Obtenemos el ancho y alto de la ventana visible
             const width = window.innerWidth;
             const height = window.innerHeight;
-
-            // Calculamos una posición aleatoria
-            // Restamos el tamaño del botón (aprox 100px) para que no se salga de pantalla
             const newX = Math.random() * (width - 150);
             const newY = Math.random() * (height - 100);
 
-            // Aplicamos la posición absoluta al botón
-            noBtn.style.position = "fixed"; // Usamos fixed para que se mueva respecto a la pantalla entera
+            noBtn.style.position = "fixed";
             noBtn.style.left = newX + "px";
             noBtn.style.top = newY + "px";
         }
 
-        // Evento: Cuando el mouse pasa por encima (PC)
         noBtn.addEventListener('mouseover', moverBoton);
-        
-        // Evento: Cuando tocan la pantalla (Celular)
-        // Nota: En celular es más difícil "escapar", así que al primer toque se mueve
-        noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // Evita que se haga click
-            moverBoton();
-        });
-        noBtn.addEventListener('click', (e) => {
-             e.preventDefault(); 
-             moverBoton(); // Por si acaso logran hacer click rápido
-        });
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moverBoton(); });
 
-        // Lógica del botón "Sí"
+        // --- 2. ACCIÓN DEL BOTÓN SÍ ---
         yesBtn.addEventListener('click', () => {
-            // Ocultar la pregunta y mostrar el mensaje de éxito
+            // Ocultar pregunta y mostrar video
             mainContainer.style.display = 'none';
-            // Ocultar el botón No por si quedó flotando
             noBtn.style.display = 'none'; 
-            
             successMessage.style.display = 'block';
-            // Efecto opcional: confeti o alerta
-            // alert("¡Gracias por el permiso! :D");
-        });
 
+            // REPRODUCIR LA MÚSICA (faraon.mp3)
+            bgMusic.volume = 1.0; 
+            bgMusic.play().catch(error => console.log("Error audio:", error));
+
+            // REPRODUCIR EL VIDEO (2H5G.mp4)
+            finalVideo.play().catch(error => console.log("Error video:", error));
+        });
     </script>
 </body>
 </html>
