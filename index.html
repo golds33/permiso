@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me das permiso?</title>
+    <style>
+        /* --- ESTILOS CSS (Diseño) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Fondo suave */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Evita barras de desplazamiento si el botón se va muy lejos */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Imagen bonita (puedes cambiar la URL) */
+        .gif-container img {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative; /* Necesario para el contexto */
+            min-height: 60px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Botón SÍ */
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        #yesBtn:hover {
+            background-color: #45a049;
+        }
+
+        /* Botón NO (El escurridizo) */
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+            position: absolute; /* Inicialmente en flujo, luego JS lo hace absoluto */
+        }
+
+        /* Mensaje oculto de éxito */
+        #successMessage {
+            display: none;
+            text-align: center;
+        }
+        
+        #successMessage h2 {
+            color: #4CAF50;
+            font-size: 2.5rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzZ6cHg0aXZoanh0Y3gxcDV5a3Q3aGt6Y3B4cnh3eXg5a3Q3aGt6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/c76IJLufpNwSULPk77/giphy.gif" alt="Please">
+        </div>
+
+        <h1>Oye Papá... una pregunta 👀</h1>
+        <p>¿Me das permiso para salir con mis amig@s?</p>
+
+        <div class="btn-group">
+            <button id="yesBtn">¡Sí, claro!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="container" id="successMessage">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/TdfyKrN7HGTIY/giphy.gif" alt="Happy">
+        </div>
+        <h2>¡Sabía que dirías que sí! ❤️</h2>
+        <p>Eres él mejor Papá del mundo.</p>
+    </div>
+
+    <script>
+        /* --- LÓGICA JAVASCRIPT --- */
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const successMessage = document.getElementById('successMessage');
+
+        // Función para mover el botón "No"
+        function moverBoton() {
+            // Obtenemos el ancho y alto de la ventana visible
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            // Calculamos una posición aleatoria
+            // Restamos el tamaño del botón (aprox 100px) para que no se salga de pantalla
+            const newX = Math.random() * (width - 150);
+            const newY = Math.random() * (height - 100);
+
+            // Aplicamos la posición absoluta al botón
+            noBtn.style.position = "fixed"; // Usamos fixed para que se mueva respecto a la pantalla entera
+            noBtn.style.left = newX + "px";
+            noBtn.style.top = newY + "px";
+        }
+
+        // Evento: Cuando el mouse pasa por encima (PC)
+        noBtn.addEventListener('mouseover', moverBoton);
+        
+        // Evento: Cuando tocan la pantalla (Celular)
+        // Nota: En celular es más difícil "escapar", así que al primer toque se mueve
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que se haga click
+            moverBoton();
+        });
+        noBtn.addEventListener('click', (e) => {
+             e.preventDefault(); 
+             moverBoton(); // Por si acaso logran hacer click rápido
+        });
+
+        // Lógica del botón "Sí"
+        yesBtn.addEventListener('click', () => {
+            // Ocultar la pregunta y mostrar el mensaje de éxito
+            mainContainer.style.display = 'none';
+            // Ocultar el botón No por si quedó flotando
+            noBtn.style.display = 'none'; 
+            
+            successMessage.style.display = 'block';
+            // Efecto opcional: confeti o alerta
+            // alert("¡Gracias por el permiso! :D");
+        });
+
+    </script>
+</body>
+</html>
